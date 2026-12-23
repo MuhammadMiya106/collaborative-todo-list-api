@@ -1,0 +1,33 @@
+@baseUrl = http://localhost:5000
+@taskId = REPLACE_WITH_TASK_ID
+
+### Create a task
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Prepare project report",
+  "description": "Complete the REST API report",
+  "dueDate": "2026-12-30T12:00:00.000Z"
+}
+
+### Read all tasks
+GET {{baseUrl}}/api/tasks
+
+### Read completed tasks
+GET {{baseUrl}}/api/tasks?completed=true
+
+### Read one task
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### Update a task
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": true,
+  "description": "Report completed"
+}
+
+### Delete a task
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
